@@ -310,6 +310,10 @@
     font-weight: 650;
 }
 
+#document-upload [data-testid="block-label"] {
+    display: none;
+}
+
 #document-upload button:has(input[type="file"]) {
     width: 100%;
     min-height: 116px;
@@ -353,6 +357,12 @@
 #question-input,
 #example-select {
     --input-background-fill: transparent;
+}
+
+#question-panel .form {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
 }
 
 #question-input textarea {
@@ -544,10 +554,6 @@
 }
 
 @media (max-width: 560px) {
-    .gradio-container .main {
-        padding: 0 14px 20px;
-    }
-
     .brand-bar {
         min-height: 62px;
     }

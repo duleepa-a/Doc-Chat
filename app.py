@@ -59,6 +59,21 @@ VERIFICATION_EMPTY = """
 </div>
 """
 
+# Gradio scopes Blocks CSS to the inner content, so the outer mobile padding
+# needs a rule in the document head.
+MOBILE_LAYOUT = """
+<style>
+    @media (max-width: 560px) {
+        gradio-app .gradio-container.fill_width {
+            padding-inline: 0 !important;
+        }
+        gradio-app .gradio-container.fill_width .main {
+            padding-inline: 16px;
+        }
+    }
+</style>
+"""
+
 
 def build_demo(processor, retriever_builder, workflow):
     theme = gr.themes.Soft(
@@ -68,7 +83,7 @@ def build_demo(processor, retriever_builder, workflow):
     )
     css = (APP_DIR / "styles.css").read_text(encoding="utf-8")
 
-    with gr.Blocks(theme=theme, title="DocChat", css=css, fill_width=True) as demo:
+    with gr.Blocks(theme=theme, title="DocChat", css=css, head=MOBILE_LAYOUT, fill_width=True) as demo:
         gr.HTML(HEADER, elem_id="docchat-header")
         session_state = gr.State({"file_hashes": frozenset(), "retriever": None})
 
@@ -177,8 +192,7 @@ def build_demo(processor, retriever_builder, workflow):
             report = result["verification_report"] or "No verification report was generated for this answer."
             return answer, report, state
 
-        gr.on(
-            triggers=[submit_btn.click, question.submit],
+        submit_btn.click(
             fn=process_question,
             inputs=[question, files, session_state],
             outputs=[answer_output, verification_output, session_state],
